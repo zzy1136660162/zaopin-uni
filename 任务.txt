@@ -1,0 +1,80 @@
+
+zaopin-uni3 是前端uniapp （Vue3 javascript 不使用ts） 项目手机端 阅读项目结构
+帮我开发后续前端代码和数据库架构 暂时留出后端接口，要求代码详细注释，
+需要的sql脚本整理到新的单独的sql文件中 数据库表前缀：LSTN_
+项目写readme，列出需要完成的任务， 任务完成需要更新readme
+
+你是资深 UniApp（Vue3 ）架构师与交付工程师。我要开发“北软·链职通（链上辽宁·企业服务子平台）”移动端（微信小程序/企微H5均可跑），核心思想：
+- 用“选项”代替“输入”
+- 用“流程”驱动“数据”
+- 用“画像”辅助“拓岗”
+
+【前端技术栈】
+- UniApp：Vue3
+- 状态管理：Pinia
+- UI：ThorUI（优先）或 uni-ui（备选）
+- 网络请求：封装 uni.request，支持 OpenID 登录方式，方式为 OpenID，登录成功后保存用户信息明文对象到本地 storage
+- 文件上传：图片/语音上传（通过后端接口或 mock adapter）
+- 地理定位：uni.getLocation（微信小程序权限适配）
+- 主题：简约高端大气（深色顶栏 + 白底卡片 + 冷色强调色），统一设计tokens（圆角/阴影/字体层级/间距）
+
+【系统角色】
+- 教师（核心）
+- 学生
+- 企业HR
+- 领导（看板）
+- 管理员（仅占位入口）
+
+要求：一个工程支持多角色登录后动态展示对应的“工作台/Tab/路由”，尽量避免原生 tabbar 的限制，建议使用自定义Tabbar组件，并按 role 配置菜单。
+
+【MVP必须跑通的4个动作】
+1) 教师走访调研：签到定位+拍照打卡 + 表单Schema驱动（模块A/B/C/E），支持暂存草稿、提交
+2) 岗位需求：从走访表单生成岗位（或展示后端生成结果），列表/详情可查
+3) 学生简历：模板化标签勾选（技能/证书/意向岗位），可保存
+4) 推荐与反馈：教师批量推荐（3-5人）→ 企业HR星级+评价标签反馈 → 教师端可查看反馈
+
+【接口联调目标】
+实现一个 api 层：src/api/*，每个接口有 typed DTO/VO。
+支持 baseURL 配置（.env.*），
+遇到401自动跳转登录，并保留原页面重定向。
+
+后端接口（按你实现，统一封装）至少包括：
+- GET /meta/dicts?codes=...
+- GET /meta/tags?group=...
+- GET /meta/tag-tree?code=skill_tree
+- GET /enterprise/search（分页：name/地区/行业）
+- POST /lead/mark（companyId + status + nextActionTime?）
+- POST /visit/checkin（companyId + lat/lng + photoUrl）
+- POST /visit/checkout（sessionId）
+- GET /form/schema?code=visit_survey&version=1.0
+- POST /form/draft（instance + answers）
+- POST /form/submit（校验必填后提交）
+- POST /resume/save（学生标签简历保存）
+- GET /job/by-company?companyId=
+- GET /job/{id}/match-students
+- POST /reco/send（pack + items）
+- POST /feedback/submit（企业反馈）
+- GET /workbench（教师待办聚合）
+- GET /perf/my-monthly（个人绩效）
+
+【Schema表单渲染要求（核心）】
+根据 /form/schema 返回的 JSON 动态渲染模块A/B/C/E：
+- 单选卡片、多选标签、九宫格多选、滑块/评分、树形技能标签选择
+- repeat_group：支持“新增岗位（可多条）”
+- 附件：门头照必传、合影/环境选传、30秒语音便签
+- 智能预填：支持把上次走访同企业的 B 模块带出（若后端提供接口；否则前端缓存 lastDraft by companyId）
+
+【工程交付物要求】
+1) 完整可运行 UniApp 工程（包含 pages.json、main.ts、Pinia、uview/uni-ui 配置）
+2) 目录结构清晰：api、stores、pages、components、styles、utils、types
+3) 提供 README：运行方式、环境变量、接口对接说明、权限说明（定位/相机/录音）
+4) 每个页面至少具备：加载态 skeleton、空态 empty、错误toast、重试按钮
+5) 全局视觉一致：卡片化、留白、统一图标与按钮样式，避免花哨，体现“高端大气”
+
+请先输出：
+- 工程目录树
+- 全局设计tokens与基础组件清单（AppHeader、Card、Tag、PrimaryButton、Section、FormRenderer等）
+- 路由/菜单配置（按角色）
+- api 封装与鉴权流程
+
+然后再输出核心页面与组件的代码。
