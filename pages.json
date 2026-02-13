@@ -1,0 +1,48 @@
+{
+  "pages": [
+    {
+      "path": "src/pages/login/login",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "src/pages/teacher/workbench/workbench",
+      "style": {
+        "navigationBarTitleText": "工作台",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "src/pages/teacher/visit/visit",
+      "style": {
+        "navigationBarTitleText": "走访记录"
+      }
+    },
+    {
+      "path": "src/pages/teacher/enterprise/enterprise",
+      "style": {
+        "navigationBarTitleText": "企业列表"
+      }
+    },
+    {
+      "path": "src/pages/teacher/job/job",
+      "style": {
+        "navigationBarTitleText": "岗位管理"
+      }
+    },
+    {
+      "path": "src/pages/teacher/profile/profile",
+      "style": {
+        "navigationBarTitleText": "个人中心"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "北软·链职通",
+    "navigationBarBackgroundColor": "#1A73E8",
+    "backgroundColor": "#F5F5F5"
+  }
+}
